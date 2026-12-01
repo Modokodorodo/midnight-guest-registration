@@ -25,7 +25,7 @@ Open `http://localhost:3000`. Zonder backend toont de website een voorvertoning.
    insert into midnight_private.organizers(user_id) values ('UW-USER-UUID');
    ```
 
-4. Voer [invitations.sql](supabase/invitations.sql) uit. Bewaar de tien willekeurige codes uit het resultaat privé. Geef iedere gast één code in een persoonlijk bericht, buiten de URL. De database bewaart de hashes. Opnieuw uitvoeren maakt geen extra codes aan. Houd een gastencode beschikbaar voor de echte gast. Gebruik voor proeven een afzonderlijk testproject met fictieve gegevens.
+4. Voer [003_link_registration.sql](supabase/migrations/003_link_registration.sql) uit om aanmelden via één gedeelde link te activeren. **Upgrade van de versie met codes:** als de eerste twee migraties al uitgevoerd zijn, volstaat dit derde bestand. Controleer in de SQL Editor dat de uitvoering is geslaagd. Stuur elke gast de gastensitelink.
 5. Activeer **Integrations → Cron** in Supabase en voer [retention.sql](supabase/retention.sql) uit. Controleer in Cron of de taak `midnight-cleanup` actief staat. Zij verwijdert registraties en codes op 8 januari 2027 om 00.00 UTC en heft zichzelf op. Controleer het resultaat en verwijder eigen exports, codelijsten en SQL-resultaten. De back-upbewaartermijn van de provider geldt apart. Handmatige opruiming kan in één transactie:
 
    ```sql
@@ -50,7 +50,7 @@ Bewerk [questions.json](survey/src/config/questions.json) voor vragen en keuzes.
 
 [profiles.json](survey/src/config/profiles.json) bevat per profiel de punten per antwoord. De hoogste som wint. Bij gelijke scores wint het eerste profiel in het bestand. Zonder punten krijgt de gast het fallbackprofiel. Adressen en medische gegevens worden hiervoor niet gelezen.
 
-Het dashboard toont individuele antwoorden, dieetwensen en te bespreken onzekerheden. De aggregeerde culinaire export bevat alleen vaste antwoordkeuzes. Vrije tekst kan herkenbare gegevens bevatten en is onderdeel van de beveiligde volledige exports. Individuele verwijdering in het dashboard is definitief. De gebruikte uitnodiging blijft opgebruikt. Een correctie na verzending kan de organisator privé afstemmen met de gast.
+Het dashboard toont individuele antwoorden, dieetwensen en te bespreken onzekerheden. De aggregeerde culinaire export bevat alleen vaste antwoordkeuzes. Vrije tekst kan herkenbare gegevens bevatten en is onderdeel van de beveiligde volledige exports. Individuele verwijdering in het dashboard is definitief. Een correctie na verzending kan de organisator privé afstemmen met de gast.
 
 ## Controles uitvoeren
 

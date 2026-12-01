@@ -77,7 +77,7 @@ test("Registreren, teruggaan, corrigeren, toestemming en opnieuw verzenden", asy
     .click();
   await page.locator(".field").fill("Fictieve gast");
   await page.getByText("Terug naar controle").click();
-  await page.getByLabel("Persoonlijke uitnodigingscode").fill("f".repeat(32));
+  await expect(page.getByLabel("Persoonlijke uitnodigingscode")).toHaveCount(0);
   await page.getByText("Verstuur mijn registratie").click();
   expect(sends).toBe(0);
   await page.getByRole("checkbox").check();
@@ -88,6 +88,7 @@ test("Registreren, teruggaan, corrigeren, toestemming en opnieuw verzenden", asy
   await expect(
     page.getByRole("heading", { name: "REGISTRATION APPROVED" }),
   ).toBeVisible();
+  expect(payload).not.toHaveProperty("invite");
   expect(payload.permitted).toBe(true);
   expect(payload.reply["1"]).toBe("Fictieve gast");
   const download = page.waitForEvent("download");

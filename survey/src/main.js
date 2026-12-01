@@ -15,7 +15,6 @@ let questions,
   current = "1",
   editing = false,
   consent = false,
-  code = "",
   timer;
 const requestId = crypto.randomUUID();
 const field = (tag = "input") => el(tag, null, "field");
@@ -254,7 +253,7 @@ function review() {
   sheet.append(
     el(
       "p",
-      "Kijk uw gegevens na en vul de code uit uw persoonlijke uitnodiging in.",
+      "Kijk uw antwoorden na en verstuur uw registratie.",
     ),
   );
   const list = el("ul", null, "review");
@@ -271,17 +270,7 @@ function review() {
     li.append(v, edit);
     list.append(li);
   }
-  const form = el("form"),
-    label = el("label", "Persoonlijke uitnodigingscode"),
-    input = field();
-  input.required = true;
-  input.maxLength = 80;
-  input.autocomplete = "off";
-  input.spellcheck = false;
-  input.value = code;
-  input.oninput = () => (code = input.value);
-  label.append(input);
-  form.append(label);
+  const form = el("form");
   if (["Ja", "Ik ben niet zeker"].includes(answers["13"])) {
     const check = el("input");
     check.type = "checkbox";
@@ -318,7 +307,6 @@ function review() {
       const saved = await api("/rest/v1/rpc/submit_registration", {
         method: "POST",
         body: {
-          invite: code.trim(),
           request_id: requestId,
           reply: answers,
           permitted: consent,
@@ -405,7 +393,6 @@ function approved() {
       a.click();
     }),
   );
-  code = "";
   consent = false;
   Object.keys(answers).forEach((k) => delete answers[k]);
 }

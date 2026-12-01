@@ -24,9 +24,10 @@ export async function api(path, { method = "GET", body, token, signal } = {}) {
   }
   if (!response.ok) {
     const messages = {
-      400: "Controleer uw gegevens en uitnodigingscode. De code kan al gebruikt of vervallen zijn.",
+      400: "Controleer uw gegevens en probeer opnieuw.",
       401: "Aanmelden mislukt of uw sessie is verlopen.",
       403: "U hebt geen toegang tot deze gegevens.",
+      404: "De registratie is nog niet beschikbaar. Neem contact op met de organisator.",
       429: "Even geduld. Probeer het straks opnieuw.",
     };
     throw Error(

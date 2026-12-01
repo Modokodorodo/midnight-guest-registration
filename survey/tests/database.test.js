@@ -25,12 +25,14 @@ test("PostgreSQL-migraties, opslag, consent, uitnodigingen en toegangsregels", a
     await db.query("insert into midnight_private.organizers values($1)", [
       admin,
     ]);
-    const send = (a, consent = false, code = codes[0], ticket = id) =>
-      db.query("select public.submit_registration($1,$2,$3,$4) as ok", [
-        code,
-        ticket,
-        JSON.stringify(a),
-        consent,
+    const legacy = { 1: "Vroegere registratie", 13: "Nee" };
+    await db.query("select public.submit_registration($1,$2,$3,false)", [
+      codes[0], id, JSON.stringify(legacy),
+    ]);
+    await db.exec(read("migrations/003_link_registration.sql").replace("2027-01-01", "2999-01-01"));
+    const send = (a, consent = false, ticket = id) =>
+      db.query("select public.submit_registration($1,$2,$3) as ok", [
+        ticket, JSON.stringify(a), consent,
       ]);
     await db.exec("set role anon");
     for (const sql of [
@@ -59,11 +61,10 @@ test("PostgreSQL-migraties, opslag, consent, uitnodigingen en toegangsregels", a
       { ...ok, extra: true },
     ])
       await assert.rejects(send(bad));
-    await assert.rejects(send(ok, false, "0".repeat(32)));
     await assert.rejects(send(ok, true));
     assert.equal((await send(ok)).rows[0].ok, true);
     assert.equal((await send(ok)).rows[0].ok, true);
-    await assert.rejects(send(ok, false, codes[0], crypto.randomUUID()));
+    await assert.rejects(send({ ...ok, 1: "Gewijzigd" }));
     const allergy = {
       1: "Fictief B",
       13: "Ik ben niet zeker",
@@ -71,8 +72,11 @@ test("PostgreSQL-migraties, opslag, consent, uitnodigingen en toegangsregels", a
       "13B": "Sesam",
       "13C": "Ja",
     };
-    await assert.rejects(send(allergy, false, codes[1]));
-    await send(allergy, true, codes[1]);
+    await assert.rejects(send(allergy, false, crypto.randomUUID()));
+    await send(allergy, true, crypto.randomUUID());
+    for (let i=0; i<8; i++) await send(ok, false, crypto.randomUUID());
+    await assert.rejects(send(ok, false, crypto.randomUUID()), {code:"PT429"});
+    assert.equal((await send(ok)).rows[0].ok, true);
     await db.exec("reset role; set role authenticated");
     assert.equal(
       (await db.exec("select answers from public.registrations"))[0].rows
@@ -88,7 +92,7 @@ test("PostgreSQL-migraties, opslag, consent, uitnodigingen en toegangsregels", a
     );
     assert.equal(
       (await db.query("select answers from public.registrations")).rows.length,
-      2,
+      11,
     );
     await assert.rejects(
       db.exec("update public.registrations set allergy_consent=true"),
