@@ -32,7 +32,7 @@ fs.writeFileSync(
 );
 const base =
   process.env.SITE_URL ||
-  "https://modokodorodo.github.io/midnight-streetfood-bar/";
+  "https://modokodorodo.github.io/midnight-guest-registration/";
 const html = fs
   .readFileSync("dist/index.html", "utf8")
   .replace("__OG_IMAGE__", new URL("og.jpg", base).href);
