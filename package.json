@@ -1,0 +1,15 @@
+{
+  "name": "midnight-street-food-bar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test survey/tests/*.test.js",
+    "start": "python3 -m http.server 3000 --directory dist",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@playwright/test": "^1.65.2"
+  }
+}

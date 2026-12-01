@@ -1,0 +1,175 @@
+{
+  "fallback": "The Chief Tasting Officer",
+  "profiles": [
+    {
+      "title": "The Garlic Addict",
+      "description": "De afdeling Look heeft uw kandidatuur unaniem goedgekeurd.",
+      "rules": [
+        {
+          "question": "17",
+          "value": "De mensen rondom mij moeten zich maar aanpassen.",
+          "points": 5
+        },
+        {
+          "question": "10",
+          "value": "Alles met voldoende look",
+          "points": 3
+        },
+        {
+          "question": "17",
+          "value": "Hoe meer, hoe beter.",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "title": "The Midnight Muncher",
+      "description": "Uw interne klok heeft een aparte stand voor de nachtsnack.",
+      "rules": [
+        {
+          "question": "16",
+          "value": "200% — Ik kom daarvoor.",
+          "points": 5
+        },
+        {
+          "question": "16",
+          "value": "100% — Uiteraard.",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "title": "The Professional Picky Eater",
+      "description": "U kent uw klassiekers. Onze afdeling Selectief Proeven waardeert zoveel vakkennis.",
+      "rules": [
+        {
+          "question": "5",
+          "value": "Wat de boer niet kent, eet hij niet.",
+          "points": 5
+        },
+        {
+          "question": "17",
+          "value": "Liever niet.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "The Culinary Adventurer",
+      "description": "U geeft de chef carte blanche. De directie heeft het zwart op wit.",
+      "rules": [
+        {
+          "question": "5",
+          "value": "Verras mij. Ik vertrouw de chef.",
+          "points": 5
+        },
+        {
+          "question": "5",
+          "value": "Zolang het niet meer beweegt, is het goed.",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "title": "The Human Incinerator",
+      "description": "Uw smaakpapillen vroegen zelf om een zitplaats op de eerste rij.",
+      "rules": [
+        {
+          "question": "14",
+          "value": 5,
+          "points": 6
+        },
+        {
+          "question": "14",
+          "value": 4,
+          "points": 4
+        },
+        {
+          "question": "10",
+          "value": "Pikant",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "The Buffet Specialist",
+      "description": "Een tweede ronde is voor u gewoon degelijk vervolgonderzoek.",
+      "rules": [
+        {
+          "question": "15",
+          "value": "Voorzie voor mij een afzonderlijke begroting.",
+          "points": 5
+        },
+        {
+          "question": "15",
+          "value": "Ik beschouw een buffet als een persoonlijke uitdaging.",
+          "points": 4
+        },
+        {
+          "question": "15",
+          "value": "Ik ga regelmatig terug voor een tweede portie.",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "title": "The Sauce Enthusiast",
+      "description": "Uw bord krijgt een eigen afdeling voor romige aangelegenheden.",
+      "rules": [
+        {
+          "question": "10",
+          "value": "Romig",
+          "points": 4
+        },
+        {
+          "question": "10",
+          "value": "Rokerig",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "title": "The Comfort Food Connoisseur",
+      "description": "Een vertrouwde smaak is voor u een bijzonder goed uitgevoerd plan.",
+      "rules": [
+        {
+          "question": "5",
+          "value": "Ik probeer af en toe iets nieuws.",
+          "points": 3
+        },
+        {
+          "question": "10",
+          "value": "Zoet",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "title": "The Certified Food Critic",
+      "description": "U proeft zelfs de kleine lettertjes van het smaakprofiel.",
+      "rules": [
+        {
+          "question": "10",
+          "value": "Bitter",
+          "points": 3
+        },
+        {
+          "question": "10",
+          "value": "Umami",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "title": "The Chief Tasting Officer",
+      "description": "U bent aangesteld om de avond grondig te proeven. Rapporteren mag mondeling.",
+      "rules": [
+        {
+          "question": "5",
+          "value": "Ik eet bijna alles.",
+          "points": 2
+        }
+      ]
+    }
+  ]
+}

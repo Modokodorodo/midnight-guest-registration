@@ -1,0 +1,440 @@
+[
+  {
+    "id": "1",
+    "section": "01 / Identificatie",
+    "title": "Wie bent u?",
+    "type": "text",
+    "required": true,
+    "placeholder": "Uw officiële identiteit."
+  },
+  {
+    "id": "2",
+    "section": "01 / Identificatie",
+    "title": "Onder welke naam mogen wij u aanspreken?",
+    "type": "text",
+    "required": false,
+    "placeholder": "Bijnaam, artiestennaam of adellijke titel."
+  },
+  {
+    "id": "3",
+    "section": "01 / Identificatie",
+    "title": "Waar bevindt uw hoofdkwartier zich?",
+    "type": "text",
+    "required": false,
+    "hint": "Onze afdeling Geografische Analyse is bijzonder nieuwsgierig. Dit gegeven is niet noodzakelijk voor uw registratie."
+  },
+  {
+    "id": "4",
+    "section": "01 / Identificatie",
+    "title": "Wat is uw favoriete kleur?",
+    "type": "color",
+    "required": false,
+    "options": [
+      "Rood",
+      "Oranje",
+      "Geel",
+      "Groen",
+      "Blauw",
+      "Paars",
+      "Roze",
+      "Bruin",
+      "Zwart",
+      "Wit",
+      "Een andere kleur",
+      "Ik ben hier op persoonlijk vlak nog niet uit"
+    ],
+    "custom": "Een andere kleur",
+    "colors": [
+      "#cf4136",
+      "#e68b39",
+      "#e5b94f",
+      "#69734b",
+      "#4a749b",
+      "#7b5894",
+      "#df98aa",
+      "#82634b",
+      "#191919",
+      "#ffffff"
+    ]
+  },
+  {
+    "id": "5",
+    "section": "02 / Culinaire persoonlijkheid",
+    "title": "Hoe avontuurlijk bent u op culinair vlak?",
+    "type": "single",
+    "required": false,
+    "options": [
+      "Wat de boer niet kent, eet hij niet.",
+      "Ik probeer af en toe iets nieuws.",
+      "Ik eet bijna alles.",
+      "Verras mij. Ik vertrouw de chef.",
+      "Zolang het niet meer beweegt, is het goed."
+    ]
+  },
+  {
+    "id": "6",
+    "section": "02 / Culinaire persoonlijkheid",
+    "title": "Welke wereldkeukens kunnen u bekoren?",
+    "type": "multi",
+    "required": false,
+    "options": [
+      "Belgisch",
+      "Frans",
+      "Italiaans",
+      "Grieks",
+      "Spaans",
+      "Mexicaans",
+      "Amerikaans",
+      "Turks",
+      "Libanees",
+      "Midden-Oosters",
+      "Indiaas",
+      "Chinees",
+      "Japans",
+      "Koreaans",
+      "Thais",
+      "Vietnamees",
+      "Andere"
+    ],
+    "custom": "Andere"
+  },
+  {
+    "id": "7",
+    "section": "02 / Culinaire persoonlijkheid",
+    "title": "Wat is uw absolute lievelingsgerecht?",
+    "type": "long",
+    "required": false,
+    "hint": "Het gerecht waarvoor u zelfs om drie uur 's nachts uit uw bed zou komen."
+  },
+  {
+    "id": "8",
+    "section": "02 / Culinaire persoonlijkheid",
+    "title": "Welke ingrediënten eet u uitzonderlijk graag?",
+    "type": "long",
+    "required": false,
+    "placeholder": "Kaas, look, koriander, spek, truffel, chocolade..."
+  },
+  {
+    "id": "9",
+    "section": "02 / Culinaire persoonlijkheid",
+    "title": "Welke ingrediënten eet u absoluut niet graag?",
+    "type": "long",
+    "required": false,
+    "hint": "Onze afdeling Culinaire Risicobeheersing neemt hiervan kennis."
+  },
+  {
+    "id": "10",
+    "section": "02 / Culinaire persoonlijkheid",
+    "title": "Welke smaakprofielen spreken u aan?",
+    "type": "multi",
+    "required": false,
+    "options": [
+      "Zoet",
+      "Zout",
+      "Zuur",
+      "Bitter",
+      "Umami",
+      "Pikant",
+      "Rokerig",
+      "Fris",
+      "Romig",
+      "Krokant",
+      "Sterk gekruid",
+      "Alles met voldoende look"
+    ]
+  },
+  {
+    "id": "11",
+    "section": "03 / Voedseltechnische specificaties",
+    "title": "Welke eiwitbronnen eet u graag?",
+    "type": "multi",
+    "required": false,
+    "options": [
+      "Kip",
+      "Rund",
+      "Varken",
+      "Lam",
+      "Eend",
+      "Vis",
+      "Schaaldieren",
+      "Schelpdieren",
+      "Kaas",
+      "Tofu",
+      "Peulvruchten",
+      "Vegetarische vleesalternatieven"
+    ]
+  },
+  {
+    "id": "12",
+    "section": "03 / Voedseltechnische specificaties",
+    "title": "Volgt u een specifiek voedingspatroon?",
+    "type": "multi",
+    "required": false,
+    "options": [
+      "Geen beperkingen",
+      "Vegetarisch",
+      "Veganistisch",
+      "Pescotarisch",
+      "Halal",
+      "Kosher",
+      "Andere"
+    ],
+    "exclusive": "Geen beperkingen",
+    "custom": "Andere"
+  },
+  {
+    "id": "13",
+    "section": "03 / Voedseltechnische specificaties",
+    "title": "Hebt u voedselallergieën of intoleranties?",
+    "type": "single",
+    "required": true,
+    "options": [
+      "Nee",
+      "Ja",
+      "Ik ben niet zeker",
+      "Ik bespreek dit rechtstreeks met de organisator"
+    ]
+  },
+  {
+    "id": "13A",
+    "section": "03 / Voedseltechnische specificaties",
+    "title": "Welke allergieën of intoleranties zijn van toepassing?",
+    "type": "multi",
+    "required": false,
+    "options": [
+      "Glutenbevattende granen",
+      "Melk en melkproducten",
+      "Lactose-intolerantie",
+      "Eieren",
+      "Pinda's",
+      "Noten",
+      "Soja",
+      "Sesam",
+      "Vis",
+      "Schaaldieren",
+      "Weekdieren",
+      "Selderij",
+      "Mosterd",
+      "Lupine",
+      "Sulfieten",
+      "Andere"
+    ],
+    "when": {
+      "id": "13",
+      "values": [
+        "Ja",
+        "Ik ben niet zeker"
+      ]
+    },
+    "custom": "Andere"
+  },
+  {
+    "id": "13B",
+    "section": "03 / Voedseltechnische specificaties",
+    "title": "Geef meer informatie over uw allergieën of intoleranties.",
+    "type": "long",
+    "required": true,
+    "when": {
+      "id": "13",
+      "values": [
+        "Ja",
+        "Ik ben niet zeker"
+      ]
+    },
+    "hint": "Welke specifieke ingrediënten moeten we vermijden? Bent u onzeker, vermeld dan wat u al weet."
+  },
+  {
+    "id": "13C",
+    "section": "03 / Voedseltechnische specificaties",
+    "title": "Moeten ook sporen en kruiscontact met deze ingrediënten vermeden worden?",
+    "type": "single",
+    "required": true,
+    "options": [
+      "Ja",
+      "Nee",
+      "Ik ben niet zeker",
+      "Niet van toepassing"
+    ],
+    "when": {
+      "id": "13",
+      "values": [
+        "Ja",
+        "Ik ben niet zeker"
+      ]
+    }
+  },
+  {
+    "id": "14",
+    "section": "04 / Fysieke belastbaarheid",
+    "title": "Hoeveel pikant kan u verdragen?",
+    "type": "range",
+    "required": false,
+    "options": [
+      "Zelfs peper is verdacht.",
+      "Een klein beetje.",
+      "Aangenaam pikant.",
+      "Goed pittig.",
+      "Ik wil zweten.",
+      "Ik heb niets meer te verliezen."
+    ]
+  },
+  {
+    "id": "15",
+    "section": "04 / Fysieke belastbaarheid",
+    "title": "Hoeveel eet u doorgaans op een feestje?",
+    "type": "single",
+    "required": false,
+    "options": [
+      "Ik ben een kleine eter.",
+      "Een normale menselijke hoeveelheid.",
+      "Ik ga regelmatig terug voor een tweede portie.",
+      "Ik beschouw een buffet als een persoonlijke uitdaging.",
+      "Voorzie voor mij een afzonderlijke begroting."
+    ]
+  },
+  {
+    "id": "16",
+    "section": "04 / Fysieke belastbaarheid",
+    "title": "Hoe groot is de kans dat u om 01.00 uur nog iets wil eten?",
+    "type": "single",
+    "required": false,
+    "options": [
+      "0% — Ik lig waarschijnlijk al te slapen.",
+      "25% — Waarschijnlijk niet.",
+      "50% — Afhankelijk van de omstandigheden.",
+      "100% — Uiteraard.",
+      "200% — Ik kom daarvoor."
+    ]
+  },
+  {
+    "id": "17",
+    "section": "04 / Fysieke belastbaarheid",
+    "title": "Welke houding neemt u aan tegenover look?",
+    "type": "single",
+    "required": false,
+    "options": [
+      "Liever niet.",
+      "Met mate.",
+      "Graag.",
+      "Hoe meer, hoe beter.",
+      "De mensen rondom mij moeten zich maar aanpassen."
+    ]
+  },
+  {
+    "id": "18",
+    "section": "05 / Dranken en desserts",
+    "title": "Wat drinkt u graag?",
+    "type": "multi",
+    "required": false,
+    "options": [
+      "Bier",
+      "Speciaalbier",
+      "Rode wijn",
+      "Witte wijn",
+      "Rosé",
+      "Champagne of schuimwijn",
+      "Cocktails",
+      "Mocktails",
+      "Frisdrank",
+      "Bruiswater",
+      "Plat water",
+      "Koffie",
+      "Thee",
+      "Andere"
+    ],
+    "custom": "Andere"
+  },
+  {
+    "id": "19",
+    "section": "05 / Dranken en desserts",
+    "title": "Wat is uw favoriete drank?",
+    "type": "long",
+    "required": false
+  },
+  {
+    "id": "20",
+    "section": "05 / Dranken en desserts",
+    "title": "Wat is uw favoriete dessert?",
+    "type": "long",
+    "required": false
+  },
+  {
+    "id": "21",
+    "section": "05 / Dranken en desserts",
+    "title": "Welk type dessert verkiest u?",
+    "type": "multi",
+    "required": false,
+    "options": [
+      "Chocolade",
+      "Fruit",
+      "IJs",
+      "Gebak",
+      "Romige desserts",
+      "Kaas",
+      "Kleine zoete hapjes",
+      "Geen dessert, meer plaats voor het hoofdgerecht"
+    ]
+  },
+  {
+    "id": "22",
+    "section": "06 / Aanvullend wetenschappelijk onderzoek",
+    "title": "Als u een aardappelbereiding was, welke zou u dan zijn?",
+    "type": "visual",
+    "required": false,
+    "options": [
+      "Frieten",
+      "Kroketten",
+      "Puree",
+      "Aardappelgratin",
+      "Chips",
+      "Een gepofte aardappel",
+      "Een rauwe aardappel"
+    ]
+  },
+  {
+    "id": "23",
+    "section": "06 / Aanvullend wetenschappelijk onderzoek",
+    "title": "Welk nummer moet absoluut gedraaid worden op oudejaarsavond?",
+    "type": "text",
+    "required": false,
+    "placeholder": "Artiest en titel"
+  },
+  {
+    "id": "24",
+    "section": "06 / Aanvullend wetenschappelijk onderzoek",
+    "title": "Welke functie zou u binnen ons restaurant willen uitoefenen?",
+    "type": "single",
+    "required": false,
+    "options": [
+      "Executive Chef",
+      "Chief Tasting Officer",
+      "Directeur Sauzen",
+      "Hoofd van de Nachtsnacks",
+      "Verantwoordelijke Kwaliteitscontrole",
+      "Externe consultant zonder verantwoordelijkheden",
+      "Onbetaalde professionele klant"
+    ]
+  },
+  {
+    "id": "25",
+    "section": "06 / Aanvullend wetenschappelijk onderzoek",
+    "title": "Hoe beoordeelt u onze dienstverlening tot dusver?",
+    "type": "single",
+    "required": false,
+    "options": [
+      "Uitstekend",
+      "Buitengewoon uitstekend",
+      "Ongezien professioneel",
+      "Ik heb nog niets gekregen om te eten",
+      "Ik wens de verantwoordelijke te spreken"
+    ]
+  },
+  {
+    "id": "26",
+    "section": "06 / Aanvullend wetenschappelijk onderzoek",
+    "title": "Hebt u nog opmerkingen, culinaire eisen, klachten of lofbetuigingen aan de directie?",
+    "type": "long",
+    "required": false,
+    "hint": "De directie behoudt zich het recht voor deze intern te bespreken."
+  }
+]
