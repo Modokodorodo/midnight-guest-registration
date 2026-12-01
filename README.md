@@ -40,8 +40,8 @@ Open `http://localhost:3000`. Zonder backend toont de website een voorvertoning.
 ## GitHub Pages publiceren
 
 1. Selecteer in **Settings → Pages → Build and deployment → Source** de optie **GitHub Actions**. Pages voor een privérepository vereist een GitHub-abonnement dat dit ondersteunt. De HTML en de JavaScript op een publiek toegankelijke Pages-site zijn leesbaar voor bezoekers.
-2. Voeg bij **Settings → Secrets and variables → Actions → Variables** twee repositoryvariabelen toe met exact de namen `SUPABASE_URL` en `SUPABASE_PUBLISHABLE_KEY`.
-3. De workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) start bij een push naar `main`. Na het aanpassen van variabelen start u **Actions → Test en publiceer gastenregistratie → Run workflow → main**. De workflow bouwt alleen `dist/`, voert PostgreSQL- en browsertests uit en publiceert het resultaat via HTTPS.
+2. De buildstap in de Pages-workflow bevat de publieke project-URL en publishable key. Bij een overstap naar een ander project wijzigt u beide waarden daar.
+3. De workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) start bij een push naar `main`. Voor een handmatige herpublicatie kiest u **Actions → Test en publiceer gastenregistratie → Run workflow → main**. De workflow bouwt alleen `dist/`, voert PostgreSQL- en browsertests uit en publiceert het resultaat via HTTPS.
 4. De beoogde uitnodigingslink is `https://modokodorodo.github.io/midnight-guest-registration/`. Open de link en controleer of de voorvertoningsmelding verdwenen is. Meld u aan op `admin/` en controleer het register voordat u de uitnodigingen verstuurt. Verifieer de volledige keten eerst op een testproject met een fictieve gast. Controleer ook de linkpreview op uw eigen telefoon.
 
 ## Vragen, profiel en huisstijl
