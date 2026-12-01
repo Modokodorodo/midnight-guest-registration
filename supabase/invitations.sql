@@ -1,4 +1,5 @@
--- Eenmalig in de besloten SQL Editor uitvoeren. Geef elke gast één eigen code.
+-- Historisch script voor de vroegere registratie met persoonlijke codes.
+-- De huidige gastensite gebruikt één gedeelde link. De migratietest gebruikt dit script voor oude gegevens.
 -- De tabelvergrendeling voorkomt twee overlappende uitgiftes.
 begin;
 lock table midnight_private.invites in exclusive mode;

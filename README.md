@@ -26,7 +26,7 @@ Open `http://localhost:3000`. Zonder backend toont de website een voorvertoning.
    ```
 
 4. Voer [003_link_registration.sql](supabase/migrations/003_link_registration.sql) uit om aanmelden via één gedeelde link te activeren. **Upgrade van de versie met codes:** als de eerste twee migraties al uitgevoerd zijn, volstaat dit derde bestand. Controleer in de SQL Editor dat de uitvoering is geslaagd. Stuur elke gast de gastensitelink.
-5. Activeer **Integrations → Cron** in Supabase en voer [retention.sql](supabase/retention.sql) uit. Controleer in Cron of de taak `midnight-cleanup` actief staat. Zij verwijdert registraties en codes op 8 januari 2027 om 00.00 UTC en heft zichzelf op. Controleer het resultaat en verwijder eigen exports, codelijsten en SQL-resultaten. De back-upbewaartermijn van de provider geldt apart. Handmatige opruiming kan in één transactie:
+5. Activeer **Integrations → Cron** in Supabase en voer [retention.sql](supabase/retention.sql) uit. Controleer in Cron of de taak `midnight-cleanup` actief staat. Zij verwijdert registraties en eventuele oude uitnodigingscodes op 8 januari 2027 om 00.00 UTC en heft zichzelf op. Controleer het resultaat en verwijder eigen exports, SQL-resultaten en eventuele oude codelijsten. De back-upbewaartermijn van de provider geldt apart. Handmatige opruiming kan in één transactie:
 
    ```sql
    begin;
