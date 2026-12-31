@@ -4,12 +4,15 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.js",
-    "test": "node --test survey/tests/*.test.js",
+    "test": "node --test survey/tests/*.test.js drinks/tests/*.test.js",
     "start": "python3 -m http.server 3000 --directory dist",
-    "test:browser": "playwright test"
+    "dev": "npm run build && npm start",
+    "test:browser": "playwright test && playwright test -c playwright.drinks.config.js"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.1",
-    "@playwright/test": "^1.65.2"
+    "@playwright/test": "^1.65.2",
+    "qrcode": "^1.5.4",
+    "ws": "^8.23.4"
   }
 }

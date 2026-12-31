@@ -1,0 +1,31 @@
+@page { size: 297mm 420mm; margin: 0; }
+.printpage #app { display: grid; grid-template-columns: 19rem minmax(0, 1fr); min-height: 100vh; }
+#panel { padding: 1.2rem; border-right: var(--border); display: flex; flex-direction: column; gap: .8rem; align-items: stretch; height: 100vh; overflow: auto; position: sticky; top: 0; }
+#panel h1 { font-size: 2.2rem; letter-spacing: -.06em; line-height: 1; } #panel .link { padding: .4rem 0; }
+#panel fieldset { border: 0; border-top: var(--border); padding: .5rem 0 0; margin: 0; } #panel legend { font-weight: 700; padding: 0; float: left; width: 100%; }
+.pick { display: flex; align-items: center; gap: .6rem; min-height: 36px; clear: both; } .pick input { width: 1.2rem; height: 1.2rem; accent-color: var(--olive); } .hint { font-size: .88rem; }
+.seg2 { display: grid; grid-template-columns: 1fr 1fr; border: var(--border); } .seg2 button { min-height: 48px; border: 0; background: none; font-weight: 700; font-size: .92rem; } .seg2 [aria-pressed="true"] { background: var(--ink); color: var(--white); }
+#sheets { background: #cfcbbd; padding: 12px; display: grid; gap: 16px; justify-items: center; align-content: start; min-width: 0; overflow: hidden; }
+.a3 { --k: 1; zoom: var(--zoom, 1); width: 297mm; height: 420mm; background: var(--paper); padding: 13mm 14mm 9mm; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; font-size: 4mm; line-height: 1.3; }
+.p-head { display: grid; grid-template-columns: 1fr 74mm; border-bottom: .5mm solid var(--ink); }
+.p-head h1 { font-size: 27.5mm; line-height: .84; letter-spacing: -.075em; font-weight: 800; margin: 4mm 0 5mm; } .p-head h1 em { letter-spacing: -.045em; }
+.p-over, .p-sub, .p-foot, .p-top, .p-glass { font-family: var(--mono); font-weight: 600; } .p-sub { font-size: 5mm; margin-bottom: 6mm; }
+.p-hero { background: var(--red); border: .5mm solid var(--ink); border-bottom: 0; display: grid; align-items: end; padding: 3mm 2mm 0; } .p-hero svg { width: 100%; display: block; }
+.recepten .p-head { grid-template-columns: 1fr 44mm; } .recepten .p-head h1 { font-size: 18mm; margin: 2mm 0 3mm; } .recepten .p-sub { margin-bottom: 3.5mm; font-size: 4mm; }
+.p-body { padding: 5mm 0 3mm; gap: calc(4.5mm * var(--k)); display: flex; flex-direction: column; justify-content: space-between; min-height: 0; font-size: calc(4mm * var(--k)); }
+.p-body h2 { font-size: 2.15em; letter-spacing: -.055em; line-height: 1; margin-bottom: .3em; color: #b8321f; }
+.p-grid { display: grid; grid-template-columns: repeat(var(--pc, 2), minmax(0, 1fr)); column-gap: 9mm; border-top: .5mm solid var(--ink); }
+.p-item { display: grid; grid-template-columns: 5.6em 1fr; gap: 1em; padding: .75em 0; border-bottom: .2mm solid var(--ink); break-inside: avoid; }
+.p-art { background: var(--tone); border: .3mm solid var(--ink); height: 6.7em; padding: .25em; } .p-art svg { width: 100%; height: 100%; display: block; }
+.p-top { display: flex; justify-content: space-between; font-size: .8em; } .p-top .num { font-size: 1.15em; letter-spacing: 0; }
+.p-item h3 { font-size: 2em; letter-spacing: -.055em; line-height: .95; font-weight: 800; margin: .08em 0 .2em; } .p-ings { font-weight: 700; line-height: 1.25; } .p-desc { font: italic 1.18em/1.15 var(--serif); margin-top: .2em; }
+.p-plain { grid-template-columns: 3em 1fr; align-items: center; } .p-plain .p-art { height: 3.6em; } .p-plain h3 { font-size: 1.35em; }
+.recepten .p-item { grid-template-columns: 4.4em 1fr; } .recepten .p-art { height: 5.3em; } .recepten .p-item h3 { font-size: 1.75em; }
+.recepten ul { list-style: none; } .recepten ul li { display: grid; grid-template-columns: 5.9em 1fr; line-height: 1.28; } .recepten ol { padding-left: 1.2em; margin-top: .4em; line-height: 1.28; } .recepten ol li::marker { font: 600 .9em var(--mono); } .p-glass { font-size: .8em; margin-top: .35em; }
+.p-foot { display: flex; justify-content: space-between; border-top: .5mm solid var(--ink); padding-top: 2.5mm; font-size: 3.2mm; }
+@media (max-width: 760px) { .printpage #app { grid-template-columns: minmax(0, 1fr); } #panel { position: static; height: auto; border-right: 0; } }
+@media print {
+  html, body { margin: 0; background: var(--paper); } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #panel, .conn, .toast { display: none !important; } .printpage #app, #sheets { display: block; padding: 0; background: none; overflow: visible; min-height: 0; }
+  .a3 { zoom: 1; break-after: page; } .a3:last-child { break-after: auto; }
+}

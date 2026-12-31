@@ -2,6 +2,8 @@
 
 Mobiele gastenregistratie voor 31 december 2026. De gastensite staat na publicatie op de hoofdroute, het organisatordashboard op `admin/`. De build bevat uitsluitend de publieke webbestanden.
 
+De interactieve drankkaart staat op `drinks/`, met eigen beheer en A3-print. Zie [drinks/README.md](drinks/README.md) en [drinks/DEPLOYMENT.md](drinks/DEPLOYMENT.md). Instructies voor AI-agents staan in [AGENTS.md](AGENTS.md).
+
 ## Lokaal starten
 
 Gebruik Node.js 24, npm en Python 3. Voer in de hoofdmap uit:
