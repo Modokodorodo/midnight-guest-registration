@@ -1,14 +1,19 @@
-import { h, amount } from "./dom.js";
+import { h, amount, num } from "./dom.js";
 import { drinkArt, GLASSES } from "./art.js";
-import { scaleLine, stepsFor } from "./engine.js";
+import { scaleLine, stepsFor, sourLine, withSour, fruits, JUICE } from "./engine.js";
 
 export const LEVEL = ["", "Makkelijk", "Gemiddeld", "Voor gevorderden"];
 export const kindLabel = (r) => (r.alcoholic ? "Met alcohol" : "Alcoholvrij");
 export const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const spoken = { shake: "shaken", muddle: "muddelen", build: "in het glas", serve: "schenken" };
 
+const FRUIT = { lemon: ["citroen", "citroenen"], lime: ["limoen", "limoenen"] };
+const SOUR = { lemon: "Citroen", lime: "Limoen", "pulco-lime": "Pulco" };
+const count = (id, ml) => { const n = fruits(id, ml); return "± " + num(n).replace(/^0,5$/, "½").replace(",5", "½") + " " + FRUIT[id][n > 1 ? 1 : 0]; };
+
 // Vensterinhoud voor één drankje. `drink` komt uit resolveRecipe().
-export function recipeView(drink, { servings = 1, onServings, onClose }) {
+export function recipeView(original, { servings = 1, sour, onServings, onSour, onClose }) {
+  const drink = withSour(original, sour), juice = sourLine(drink), pulco = juice?.options.find((o) => o.id === "pulco-lime");
   const mixed = drink.kind !== "drink";
   const lines = drink.lines.filter((l) => l.ok);
   const main = lines.filter((l) => l.required), extra = lines.filter((l) => !l.required);
@@ -18,7 +23,8 @@ export function recipeView(drink, { servings = 1, onServings, onClose }) {
     const s = scaleLine(l, servings);
     const isIce = /ice/.test(l.id);
     return h("li", h("b", l.quantity == null ? (isIce ? "royaal" : l.required ? "" : "naar wens") : amount(s)),
-      h("span", l.label, l.substitute && h("small", "Vervangt " + l.original), l.quantity == null && !isIce && l.unit && h("small", cap(l.unit)),
+      h("span", l.label, l.substitute && l.options !== juice?.options && h("small", "Vervangt " + l.original), l.quantity == null && !isIce && l.unit && h("small", cap(l.unit)),
+        FRUIT[l.id] && l.unit === "ml" && h("small", count(l.id, s.quantity)), l.id === "pulco-lime" && h("small", "Niets te persen"),
         servings > 1 && !s.scaled && h("small", "Per glas")));
   };
   const names = Object.fromEntries(drink.ingredients.map((l) => [l.ingredient_id, l.label]));
@@ -35,6 +41,9 @@ export function recipeView(drink, { servings = 1, onServings, onClose }) {
           .map(([a, b]) => h("div", h("dt", a), h("dd", b)))),
       mixed && h("div.servings", { role: "group", "aria-label": "Aantal cocktails" }, h("span", "Ik maak er"),
         [1, 2, 4].map((n) => h("button", { type: "button", "aria-pressed": String(n === servings), onclick: () => onServings(n) }, n))),
+      juice && h("div.servings.sour", { role: "group", "aria-label": "Citroen, limoen of Pulco" }, h("span", "Ik gebruik"),
+        juice.options.map((o) => h("button", { type: "button", "aria-pressed": String(o.id === juice.id), onclick: () => onSour(o.id) }, SOUR[o.id] || o.ingredient.name)),
+        pulco && h("small", "Geen zin om te persen? 1 limoen = ± " + num(JUICE.lime * pulco.ingredient.conversion) + " ml Pulco, 1 citroen = ± " + num(JUICE.lemon * pulco.ingredient.conversion) + " ml.")),
       h("div.columns",
         h("section", h("h3", mixed ? "Dit hebt u nodig" : "In het glas"), h("ul.lines", main.map(row)),
           extra.length > 0 && [h("h4", "Mag ook"), h("ul.lines", extra.map(row))],

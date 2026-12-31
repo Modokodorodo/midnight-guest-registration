@@ -35,19 +35,22 @@ export function candidates(line, ings) {
     if (!ing) continue;
     const quantity = alternativeQuantity(line, alt, ing);
     if (quantity === undefined) continue;
-    list.push({ id: alt.id, quantity, unit: alt.unit ?? line.unit ?? null, substitute: true });
+    list.push({ id: alt.id, quantity, unit: alt.unit ?? line.unit ?? null, substitute: true, label: alt.label });
   }
   return list;
 }
 
 export function resolveLine(line, ings, settings) {
+  const options = [];
   for (const c of candidates(line, ings)) {
     const ing = ings.get(c.id);
     if (statusOf(ing, settings) === OUT) continue;
     if (line.needs_alcohol_free && ing.alcohol_free !== true) continue;
     if (isTracked(ing, settings) && c.quantity != null && c.unit === ing.unit && Number(ing.quantity) < c.quantity) continue;
-    return { ...line, ...c, ok: true, label: c.substitute ? ing.name : line.label || ing.name, ingredient: ing };
+    options.push({ ...line, ...c, ok: true, label: c.substitute ? c.label || ing.name : line.label || ing.name, ingredient: ing });
   }
+  // De eerste keuze telt; `options` laat de gast zelf een ander product kiezen.
+  if (options.length) return { ...options[0], options };
   const ing = ings.get(line.ingredient_id);
   return { ...line, id: line.ingredient_id, ok: false, substitute: false, label: line.label || ing?.name || line.ingredient_id, ingredient: ing };
 }
@@ -64,6 +67,18 @@ export function resolveRecipe(recipe, state, ings = byId(state.ingredients)) {
     available: recipe.enabled !== false && !hidden && canMake,
     servings: maxServings(lines, state.settings),
   };
+}
+
+// Sap uit één vrucht, in ml. Gemiddelden: vruchten verschillen.
+export const JUICE = { lime: 30, lemon: 45 };
+// Aantal vruchten, naar boven op een halve, met wat speling (50 ml = 1 citroen).
+export const fruits = (id, ml) => (JUICE[id] && ml ? Math.max(0.5, Math.ceil((ml / JUICE[id] - 0.15) * 2) / 2) : null);
+
+// De regel waar de gast kan kiezen tussen citroen, limoen en Pulco.
+export const sourLine = (r) => r.lines.find((l) => l.ok && JUICE[l.ingredient_id] && l.unit === "ml" && l.options?.length > 1);
+export function withSour(r, id) {
+  const line = sourLine(r), pick = line?.options.find((o) => o.id === id);
+  return pick ? { ...r, lines: r.lines.map((l) => (l === line ? { ...pick, options: line.options } : l)) } : r;
 }
 
 // Aantal porties volgens de gevolgde, verplichte ingrediënten; null = onbekend.

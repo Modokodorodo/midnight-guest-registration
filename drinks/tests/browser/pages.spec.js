@@ -66,11 +66,12 @@ test("Beheer: uitzetten, voorraad, Pulco, nieuw ingrediënt en nieuw drankje", a
   await tab("Instellingen"); await page.getByRole("switch", { name: "Hoeveelheden bijhouden" }).click(); await saved();
   await tab("Voorraad");
   const am = page.locator('.ing[data-id="amaretto"]'); await am.getByRole("button", { name: /drankjes/ }).click();
-  await am.getByRole("spinbutton").fill("180"); await am.getByRole("button", { name: "Telling" }).click(); await expect(am).toContainText("180 ml over"); await saved();
+  await am.getByRole("spinbutton").fill("225"); await am.getByRole("button", { name: "Telling" }).click(); await expect(am).toContainText("225 ml over"); await saved();
   await page.locator("#main h2").first().click(); await tab("Drankjes");
   const sour = page.locator('.rec[data-id="amaretto-sour"]'); await expect(sour).toContainText("Nog 3 porties");
   await sour.getByRole("button", { name: "Cocktail gemaakt" }).click(); await expect(sour).toContainText("Nog 2 porties");
-  await tab("Voorraad"); await page.locator('.ing[data-id="lime"]').getByRole("button", { name: "Op", exact: true }).click(); await expect(card("gimlet")).toHaveCount(0);
+  await tab("Voorraad"); for (const id of ["lime", "lemon", "pulco-lime"]) await page.locator(`.ing[data-id="${id}"]`).getByRole("button", { name: "Op", exact: true }).click(); await expect(card("gimlet")).toHaveCount(0);
+  await page.locator('.ing[data-id="pulco-lime"]').getByRole("button", { name: "Beschikbaar", exact: true }).click();
   await tab("Instellingen"); await page.getByLabel(/ml Pulco/).fill("8"); await page.getByLabel(/ml Pulco/).press("Tab"); await expect(card("gimlet")).toHaveCount(1);
   await card("gimlet").click(); await expect(guest.locator(".lines")).toContainText("20 ml"); await expect(guest.locator(".steps")).toContainText("Pulco limoen"); await guest.keyboard.press("Escape");
   await tab("Voorraad"); await page.getByRole("button", { name: "Ingrediënt toevoegen" }).click();
@@ -116,4 +117,18 @@ test("Beeld draaien vanuit het beheer: live, leesbaar en aanraakbaar", async ({ 
   }
   await org.getByRole("button", { name: "Niet", exact: true }).click();
   await expect(page.locator("iframe.turned")).toHaveCount(0); await expect(page.locator(".stage h2")).toBeVisible();
+});
+test("Zuur kiezen: citroen, limoen of Pulco, ook per vier", async ({ page }) => {
+  for (const [width, height] of [[390, 844], [707, 1536], [864, 1536], [1536, 864]]) {
+    await page.setViewportSize({ width, height }); await page.goto("drinks/"); await page.locator('#menu [data-id="amaretto-sour"]').click();
+    const sheet = page.locator("dialog.sheet"), lines = sheet.locator(".lines li"), pick = (n) => sheet.locator(".sour").getByRole("button", { name: n, exact: true }).click();
+    await expect(lines.nth(0)).toContainText("75 ml"); await expect(lines.nth(1)).toContainText("50 mlVers citroensap± 1 citroen"); await expect(lines.nth(4)).toContainText("3 stuks");
+    await pick("Limoen"); await expect(lines.nth(1)).toContainText("Vers limoensap± 2 limoenen");
+    await pick("Pulco"); await expect(lines.nth(1)).toContainText("50 mlPulco limoenNiets te persen"); await expect(sheet.locator(".steps li").first()).toContainText("Pulco limoen");
+    await expect(sheet.locator(".sour")).toContainText("1 limoen = ± 30 ml Pulco");
+    await sheet.getByRole("button", { name: "4", exact: true }).click(); await expect(lines.nth(1)).toContainText("200 ml");
+    expect(await sheet.evaluate((d) => d.scrollWidth <= d.clientWidth)).toBe(true);
+    await sheet.getByRole("button", { name: "Sluit recept" }).click();
+    await page.locator('#menu [data-id="gimlet"]').click(); await expect(sheet.locator('.sour [aria-pressed="true"]')).toHaveText("Limoen");
+  }
 });

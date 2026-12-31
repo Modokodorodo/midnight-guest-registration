@@ -123,9 +123,9 @@ function drawSettings(state) {
   const number = (key, label, min, max) => h("label.setting", h("span", label), h("input", { type: "number", min, max, value: s[key], onchange: (e) => { const v = Math.round(Number(e.target.value)); if (v >= min && v <= max) set({ [key]: v }); else e.target.value = s[key]; } }));
   const toggle = (key, label, hint) => h("div.setting", h("span", label, h("small", hint)), h("button.switch", { type: "button", role: "switch", "data-focus": key, "aria-checked": String(Boolean(s[key])), "aria-label": label, onclick: () => set({ [key]: !s[key] }) }, h("i")));
   const pulco = state.ingredients.find((i) => i.id === "pulco-lime");
-  return [h("section", h("h2", "Pulco in plaats van limoen"),
-    h("p", "Pulco is een concentraat. Zonder verhouding verdwijnen limoencocktails zodra de verse limoenen op zijn. Proef eerst, en vul dan in hoeveel Pulco 10 ml vers limoensap vervangt."),
-    pulco && h("label.setting", h("span", "ml Pulco per 10 ml limoensap"), h("input", { type: "number", min: 0, max: 30, step: 0.5, placeholder: "uit", value: pulco.conversion == null ? "" : pulco.conversion * 10,
+  return [h("section", h("h2", "Pulco in plaats van persen"),
+    h("p", "Gasten kiezen in het recept zelf tussen citroen, limoen en Pulco. Vul in hoeveel Pulco 10 ml vers sap vervangt. Laat leeg om Pulco niet aan te bieden."),
+    pulco && h("label.setting", h("span", "ml Pulco per 10 ml vers sap"), h("input", { type: "number", min: 0, max: 30, step: 0.5, placeholder: "uit", value: pulco.conversion == null ? "" : pulco.conversion * 10,
       onchange: (e) => { const v = Number(e.target.value); queue.add({ type: "patch", table: "ingredients", id: pulco.id, patch: { conversion: v > 0 ? Math.round(v * 10) / 100 : null } }); } }))),
   h("section", h("h2", "Voorraad tellen"), toggle("stock_tracking", "Hoeveelheden bijhouden", "Toont resterende porties en de knop “Cocktail gemaakt”. De gewone knoppen blijven werken.")),
   h("section", h("h2", "Barscherm"), number("idle_seconds", "Terug naar de kaart na (seconden)", 10, 900), number("rotate_seconds", "Volgende pagina na (seconden)", 5, 300), h("div.setting.stack", h("span", "Beeld draaien", h("small", "Hangt het scherm op zijn kant? Kies de stand waarin u de kaart recht leest.")),

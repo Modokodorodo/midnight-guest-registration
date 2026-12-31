@@ -2,7 +2,6 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import QRCode from "qrcode";
 execFileSync(process.execPath, ["scripts/schema.js", "--check"]);
-execFileSync(process.execPath, ["scripts/drinks-seed.js", "--check"]);
 const url = (process.env.SUPABASE_URL || "").trim().replace(/\/$/, "");
 const key = (process.env.SUPABASE_PUBLISHABLE_KEY || "").trim();
 if (Boolean(url) !== Boolean(key))

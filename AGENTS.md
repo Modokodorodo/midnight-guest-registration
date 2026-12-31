@@ -6,7 +6,7 @@ Gedeelde bron voor Claude Code, OpenAI Codex en andere agents. `CLAUDE.md` verwi
 Statische site op GitHub Pages met Supabase als backend, voor een privéfeest op 31 december 2026.
 - `survey/`: gastenregistratie en gastenregister. Bevat persoonsgegevens in de database.
 - `drinks/`: interactieve drankkaart, barbeheer en A3-print. Zie [drinks/README.md](drinks/README.md).
-- `supabase/migrations/`: 001 t/m 003 registratie, 004 en 005 drankkaart.
+- `supabase/migrations/`: 001 t/m 003 registratie, 004 t/m 006 drankkaart.
 
 ## Regels
 - Alle teksten voor gasten en organisatoren in Belgisch Nederlands met ‘u’. Zie [design/BRAND_GUIDELINES.md](design/BRAND_GUIDELINES.md).
@@ -23,4 +23,4 @@ npm ci && npm run dev        # http://localhost:3000/drinks/ (lokale modus)
 npm test                     # engine, database en registratie
 npm run build && npm run test:browser
 ```
-Na een wijziging in `drinks/src/data.js`: `node scripts/drinks-seed.js`. De build controleert dit.
+Na een wijziging in `drinks/src/data.js`: schrijf een nieuwe migratie met dezelfde wijziging. `npm test` vergelijkt de database na alle migraties met `data.js`.

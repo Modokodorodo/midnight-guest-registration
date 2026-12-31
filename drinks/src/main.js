@@ -8,7 +8,7 @@ import { startKiosk, rotateView } from "./kiosk.js";
 const app = $("#app"), store = publicStore();
 const kiosk = new URLSearchParams(location.search).has("kiosk");
 const embedded = new URLSearchParams(location.search).has("ingebed");
-let menu = [], seen = "", filters = { category: null, flavour: null }, servings = 1, idle;
+let menu = [], seen = "", filters = { category: null, flavour: null }, servings = 1, sour = null, idle;
 
 // ------------------------------------------------------------- kaartonderdelen
 export function card(r, big = false) {
@@ -63,16 +63,19 @@ const close = () => { if (location.hash) history.replaceState(null, "", location
 function openFromHash() {
   const id = decodeURIComponent(location.hash.slice(1)), drink = id && find(id);
   if (!drink) { if (dialog.open) dialog.close(); dialog.replaceChildren(); return; }
-  if (dialog.dataset.id !== id || !dialog.open) servings = 1;
+  if (dialog.dataset.id !== id || !dialog.open) { servings = 1; sour = null; }
   drawRecipe(drink);
   if (!dialog.open) { dialog.showModal(); dialog.scrollTop = 0; $("h2", dialog).focus({ preventScroll: true }); }
 }
 function drawRecipe(drink) {
   dialog.dataset.id = drink.id;
   const top = dialog.scrollTop;
-  dialog.replaceChildren(recipeView(drink, { servings, onClose: close, onServings: (n) => {
+  dialog.replaceChildren(recipeView(drink, { servings, sour, onClose: close, onServings: (n) => {
     servings = n; drawRecipe(drink);
     $('.servings [aria-pressed="true"]', dialog).focus({ preventScroll: true });
+  }, onSour: (id) => {
+    sour = id; drawRecipe(drink);
+    $('.sour [aria-pressed="true"]', dialog).focus({ preventScroll: true });
   } }));
   dialog.scrollTop = top;
 }

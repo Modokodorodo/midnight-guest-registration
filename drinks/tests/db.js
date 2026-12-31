@@ -11,7 +11,7 @@ export async function openDatabase() {
     alter default privileges in schema public grant all on tables to anon, authenticated;
     alter default privileges in schema public grant all on functions to anon, authenticated;
     create publication supabase_realtime;`);
-  for (const f of ["001_registration.sql", "002_questionnaire.sql", "003_link_registration.sql", "004_drinks.sql", "005_drinks_seed.sql"]) await db.exec(read(f));
+  for (const f of ["001_registration.sql", "002_questionnaire.sql", "003_link_registration.sql", "004_drinks.sql", "005_drinks_seed.sql", "006_drinks_citrus.sql"]) await db.exec(read(f));
   const organizer = "00000000-0000-4000-8000-000000000001", stranger = "00000000-0000-4000-8000-000000000002";
   await db.query("insert into auth.users values($1),($2)", [organizer, stranger]);
   await db.query("insert into midnight_private.organizers values($1)", [organizer]);

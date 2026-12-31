@@ -27,6 +27,12 @@ test("Drankendatabase: rechten, kaart, voorraad en herhaalde seed", async (t) =>
     await assert.rejects(anon("update public.bar_ingredients set status='op'"), /permission denied/);
     await assert.rejects(anon("select answers from public.registrations"), /permission denied/);
   });
+  await t.test("alle migraties samen geven precies data.js", async () => {
+    const s = (await org("select public.bar_admin_state() m")).rows[0].m, d = defaults();
+    const sorted = (l) => [...l].sort((a, b) => (a.id < b.id ? -1 : 1));
+    assert.deepEqual(sorted(s.recipes), sorted(d.recipes));
+    assert.deepEqual(sorted(s.ingredients), sorted(d.ingredients));
+  });
   const calls = ["bar_admin_state()", "bar_set_settings('{}')", "bar_set_order('{}')", "bar_save_recipe('{}')", `bar_stock('gin','empty',0,'${uuid()}')`, `bar_made('x','[]','${uuid()}')`, "bar_reset()"];
   await t.test("gasten en gewone accounts kunnen niets beheren", async () => {
     for (const c of calls) {

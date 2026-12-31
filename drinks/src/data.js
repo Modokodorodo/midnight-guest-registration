@@ -1,5 +1,5 @@
 // Startgegevens voor de drankkaart. Bron voor lokale modus, tests en de
-// Supabase-seed (node scripts/drinks-seed.js). Hoeveelheden zijn per portie.
+// Supabase-migraties (005 en later; de databasetest vergelijkt). Hoeveelheden zijn per portie.
 const cat = (id, name, tagline, sort) => ({ id, name, tagline, sort, hidden: false });
 export const categories = [
   cat("house-specials", "House Specials", "De directie staat hier persoonlijk achter.", 10),
@@ -53,9 +53,9 @@ export const ingredients = [
   ing("orange-juice", "Sinaasappelsap", "fruitsappen"),
   ing("pineapple-juice", "Ananassap", "fruitsappen", {}, todo),
   ing("pulco-lime", "Pulco limoen", "fruitsappen", { q: 700, unit: "ml", low: 100 },
-    { note: "Vervangt vers limoensap pas nadat u een omrekening instelt. Dit is een concentraat." }),
-  ing("lemon", "Verse citroenen", "citrusfruit", {}, none),
-  ing("lime", "Verse limoenen", "citrusfruit", {}, none),
+    { conversion: 1, note: "Vervangt vers sap in gelijke hoeveelheid. Bijstellen kan onder Instellingen." }),
+  ing("lemon", "Verse citroenen", "citrusfruit", {}, { ...none, conversion: 1 }),
+  ing("lime", "Verse limoenen", "citrusfruit", {}, { ...none, conversion: 1 }),
   ing("orange", "Verse sinaasappelen", "citrusfruit", {}, { ...todo, ...none }),
   ing("mint", "Verse munt", "verse-kruiden", {}, { ...none, note: "1 plant" }),
   ing("ginger", "Verse gember", "verse-kruiden", {}, { ...none, note: "148 g" }),
@@ -79,8 +79,8 @@ const line = (ingredient_id, quantity, unit, extra = {}) => ({
   ingredient_id, quantity, unit, required: true, label: null, scale: true, needs_alcohol_free: false, alternatives: [], ...extra,
 });
 const ml = (id, q, extra) => line(id, q, "ml", extra);
-const lemon = (q) => ml("lemon", q, { label: "Vers citroensap" });
-const lime = (q) => ml("lime", q, { label: "Vers limoensap", alternatives: [{ id: "pulco-lime" }] });
+const lemon = (q) => ml("lemon", q, { label: "Vers citroensap", alternatives: [{ id: "lime", label: "Vers limoensap" }, { id: "pulco-lime" }] });
+const lime = (q) => ml("lime", q, { label: "Vers limoensap", alternatives: [{ id: "pulco-lime" }, { id: "lemon", label: "Vers citroensap" }] });
 const syrup = (q) => ml("sugar-syrup", q, { label: "Suikersiroop" });
 const mint = (q) => line("mint", q, "blaadjes", { label: "Verse muntblaadjes" });
 const ice = line("ice-cubes", null, null, { label: "IJsblokjes", scale: false, alternatives: [{ id: "crushed-ice" }] });
@@ -112,9 +112,9 @@ export const recipes = [
   drink("amaretto-sour", "02", "Amaretto Sour", C, "cocktail",
     "Amandelsmaak en citroen onder een zacht schuimlaagje. Een dessert met ambitie.",
     ["zoet", "zuur", "romig"], ["rocks", "#d98a2b", "gold", ["foam", "ice", "cherry"]], ["shake", 2, 5],
-    [ml("amaretto", 60), lemon(30), syrup(10), foam, ice, garnish("cherry", "Cocktailkers")],
-    ["Doe de Disaronno, {lemon}, {sugar-syrup} en schuimdruppels in de shaker. Doseer de druppels volgens de verpakking.", "Shake eerst 10 seconden zonder ijs voor het schuim.", "Voeg ijs toe en shake nog eens 12 seconden.", "Zeef in een glas met vers ijs.", "[cherry] Werk af met een cocktailkers."],
-    { ...star, ice: iceShake }),
+    [ml("amaretto", 75), lemon(50), syrup(15), foam, line("ice-cubes", 3, "stuk", { label: "IJsblokjes" }), crushed, garnish("cherry", "Cocktailkers")],
+    ["Doe de Disaronno, {lemon}, {sugar-syrup} en schuimdruppels in de shaker. Doseer de druppels volgens de verpakking.", "Shake eerst 10 seconden zonder ijs voor het schuim.", "Voeg de ijsblokjes toe en shake nog eens 12 seconden.", "Zeef in een tumbler met crushed ice.", "[cherry] Werk af met een cocktailkers."],
+    { ...star, ice: "Drie blokjes per cocktail in de shaker, crushed ice in het glas." }),
   drink("gin-tonic", "03", "Gin-tonic", C, "cocktail", "De klassieker die geen uitleg nodig heeft. Toch krijgt ze er een.",
     ["fris", "bitter", "sprankelend"], ["balloon", "#dfe6d2", "olive", ["ice", "lime", "bubbles"]], ["build", 1, 2],
     [ml("gin", 50), ml("tonic", 150), ice, garnish("lime", "Schijfje limoen")],

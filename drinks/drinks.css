@@ -106,6 +106,7 @@ dialog::backdrop { background: #191919b8; }
 .servings span { margin-right: .5rem; }
 .servings button { width: 3.6rem; height: 3rem; border: var(--border); background: var(--white); font-weight: 800; font-size: 1.2rem; }
 .servings [aria-pressed="true"] { background: var(--red); }
+.sour { flex-wrap: wrap; } .sour button { width: auto; padding: 0 1rem; font-size: 1.05rem; } .sour small { flex-basis: 100%; font-weight: 400; font-size: .9rem; }
 .columns { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.2rem 2.2rem; }
 .recipe h3 { font-size: 1.15rem; letter-spacing: -.03em; margin-bottom: .4rem; }
 .recipe h4 { margin: .9rem 0 .2rem; font-size: 1rem; }
