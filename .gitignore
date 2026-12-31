@@ -6,3 +6,4 @@ playwright-report/
 .env.*
 !.env.example
 survey/runtime.js
+.DS_Store

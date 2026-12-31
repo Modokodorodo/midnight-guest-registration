@@ -19,6 +19,8 @@ Voeg `?lokaal=1` toe voor een versie zonder server, op één toestel (localStora
 
 **Barscherm:** open `drinks/?kiosk=1`, tik op **Volledig scherm**. Het scherm blijft wakker waar de browser dat ondersteunt; schakel voor de zekerheid ook de slaapstand uit. Aanraken pauzeert de rotatie tot de inactiviteitstijd voorbij is.
 
+**Scherm op zijn kant?** Kies in het beheer onder Instellingen → Barscherm → **Beeld draaien** de stand waarin u de kaart recht leest. De kaart draait binnen de pagina; laat de rotatie van het toestel zelf ongemoeid. Gebruik een recente browser: Chrome 74 is te oud.
+
 **Afdrukken:** open `drinks/print/`, kies de versie en de drankjes. In het printvenster: A3, staand, geen marges, achtergrondafbeeldingen aan. De selectie is los van de digitale kaart; drankjes die op zijn, vallen weg.
 
 ## Architectuur

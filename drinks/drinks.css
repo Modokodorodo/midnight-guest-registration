@@ -124,7 +124,7 @@ dialog::backdrop { background: #191919b8; }
 
 /* Schermweergave */
 .kiosk { height: 100dvh; overflow: hidden; user-select: none; -webkit-user-select: none; font-size: clamp(14px, 1.62vmin, 26px); --k: clamp(.8rem, 1.6vmin, 2rem); }
-.kiosk #app { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.kiosk #app { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; }
 .kmast { display: flex; align-items: center; gap: 2rem; padding: .7em 2em; border-bottom: var(--border); }
 .kmast h1 { font-size: 3.7em; line-height: .9; letter-spacing: -.065em; font-weight: 800; }
 .kmast p { font: 600 1em var(--mono); margin-left: auto; }
@@ -140,12 +140,13 @@ dialog::backdrop { background: #191919b8; }
 .kiosk .card { grid-template-columns: 37% 1fr; min-height: 0; grid-template-rows: minmax(0, 1fr); }
 .kiosk .card .art { min-height: 0; }
 .kiosk .art svg { height: 100%; }
-.kiosk .card-body { padding: .9em 1.1em .8em; min-height: 0; }
+.kiosk .card-body { padding: .9em 1.1em .8em; min-height: 0; overflow: hidden; }
 .kiosk .card h3 { font-size: 1.95em; margin: .25em 0 .3em; }
 .kiosk .desc { font-size: 1.12em; } .kiosk .ings { font-size: 1.06em; margin: .5em 0; }
 .kiosk .meta, .kiosk .badge, .kiosk .stamp { font-size: .84em; } .kiosk .num { font-size: 1.25em; }
 .kiosk .big { grid-template-columns: 44% 1fr; }
 .kiosk .big .card-body { padding: 2em; }
+.kiosk .big .art { height: auto; border-right: var(--border); border-bottom: 0; }
 .kiosk .big h3 { font-size: 5.6em; } .kiosk .big .desc { font-size: 1.75em; } .kiosk .big .ings { font-size: 1.5em; margin: 1em 0; }
 .kiosk .big .meta, .kiosk .big .badge { font-size: 1.05em; } .kiosk .big .num { font-size: 2em; }
 .klists { font-size: 1.14em; display: grid; gap: 1.4em 3em; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); min-height: 0; align-content: start; }
@@ -162,7 +163,21 @@ dialog::backdrop { background: #191919b8; }
 .progress { height: 6px; } .progress i { display: block; height: 100%; background: var(--red); transform-origin: left; transform: scaleX(0); }
 @keyframes run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .kiosk .conn { bottom: auto; top: 0; }
-@media (orientation: portrait) { .klists { font-size: 1.42em; } }
+.hosting > :not(.turned) { display: none !important; }
+.turned { position: fixed; top: 0; left: 0; border: 0; width: 100vw; height: 100vh; transform-origin: 0 0; background: var(--paper); }
+.turned[data-turn="90"] { width: 100vh; height: 100vw; transform: translateX(100vw) rotate(90deg); }
+.turned[data-turn="180"] { transform: translate(100vw, 100vh) rotate(180deg); }
+.turned[data-turn="270"] { width: 100vh; height: 100vw; transform: translateY(100vh) rotate(270deg); }
+@media (orientation: portrait) {
+  .kiosk { font-size: clamp(14px, 1.85vmin, 26px); }
+  .klists { font-size: 1.2em; }
+  .kmast h1 { font-size: 3.2em; }
+  .kiosk .card:not(.big) { grid-template-columns: 29% 1fr; } .kiosk .card:not(.big) .meta { flex-wrap: wrap; gap: 0 .6rem; }
+  .kmast { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5em 1.5em; }
+  .kmast p { margin: 0; } .qr { grid-area: 1 / 2 / 3 / 3; }
+  .kfoot .kbtn { flex: none; } .tabs { flex-wrap: wrap; justify-content: center; } .tabs button { min-height: 2.9em; padding: 0 .7em; }
+  .kfoot { flex-wrap: wrap; justify-content: space-between; } .tabs { order: -1; flex: 1 0 100%; }
+}
 
 @media (max-width: 760px) {
   .mast { padding-block: .65rem; }

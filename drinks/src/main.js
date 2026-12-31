@@ -3,10 +3,11 @@ import { drinkArt, heroSvg } from "./art.js";
 import { publicMenu, filterMenu, inCategory, hasFlavour, FLAVOURS } from "./engine.js";
 import { publicStore, withMode, isLocal } from "./store.js";
 import { recipeView, LEVEL, kindLabel, cap } from "./recipe-view.js";
-import { startKiosk } from "./kiosk.js";
+import { startKiosk, rotateView } from "./kiosk.js";
 
 const app = $("#app"), store = publicStore();
 const kiosk = new URLSearchParams(location.search).has("kiosk");
+const embedded = new URLSearchParams(location.search).has("ingebed");
 let menu = [], seen = "", filters = { category: null, flavour: null }, servings = 1, idle;
 
 // ------------------------------------------------------------- kaartonderdelen
@@ -126,7 +127,7 @@ function update() {
   const openId = dialog.open && dialog.dataset.id;
   if (openId && !find(openId)) { say("Dit drankje is net op. Kies gerust iets anders."); close(); }
   else if (openId) drawRecipe(find(openId));
-  if (kiosk) display.update(menu, settings()); else draw();
+  if (kiosk) { if (!embedded) rotateView(settings().kiosk_rotation); display.update(menu, settings()); } else draw();
 }
 if (kiosk) { document.body.classList.add("kiosk"); display = startKiosk(app, { card, row }); document.body.append(dialog, toast, conn); }
 else shell();

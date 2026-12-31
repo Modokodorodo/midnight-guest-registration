@@ -20,14 +20,16 @@ test("Geen horizontale overloop, geen fouten, alles onder het basispad", async (
   expect(problems).toEqual([]);
 });
 test("Schermweergave past zonder scrollen en keert terug na inactiviteit", async ({ page }) => {
-  for (const [width, height] of [[1920, 1080], [1080, 1920], [1366, 768]]) {
+  for (const [width, height] of [[1920, 1080], [1080, 1920], [1366, 768], [1536, 864], [1536, 706], [864, 1536], [864, 1380], [707, 1536]]) {
     await page.setViewportSize({ width, height }); await page.goto("drinks/?kiosk=1");
     const tabs = page.locator(".tabs button"); await expect(tabs.first()).toBeVisible(); await expect(page.locator(".conn")).toBeHidden();
+    expect(await tabs.count(), `${width}×${height} aantal pagina's`).toBeLessThanOrEqual([1080, 1920, 864, 1536].includes(height) ? 9 : 12);
     for (let i = 0; i < (await tabs.count()); i++) {
       await tabs.nth(i).click();
       expect(await page.evaluate(() => {
         const s = document.querySelector(".stage"), b = s.getBoundingClientRect();
-        return [...s.querySelectorAll(".card,.row,.card-body>*")].every((x) => { const r = x.getBoundingClientRect(); return r.bottom <= b.bottom + 1 && r.right <= b.right + 1; }) && [...s.querySelectorAll(".card-body")].every((x) => x.scrollWidth <= x.clientWidth) && document.documentElement.scrollHeight <= innerHeight;
+        return [...s.querySelectorAll(".card,.row,.card-body>*")].every((x) => { const r = x.getBoundingClientRect(); return r.bottom <= b.bottom + 1 && r.right <= b.right + 1; }) && [...s.querySelectorAll(".card-body")].every((x) => x.scrollWidth <= x.clientWidth) && [...s.querySelectorAll(".card")].every((x) => x.clientHeight - x.querySelector(".art").offsetHeight < 2) && document.documentElement.scrollHeight <= innerHeight
+          && [...document.querySelectorAll("#app *:not(svg *)")].every((x) => { const r = x.getBoundingClientRect(); return r.right <= innerWidth + 1 && r.left >= -1; });
       }), `${width}×${height} pagina ${i}`).toBe(true);
     }
   }
@@ -95,4 +97,23 @@ test("A3: juiste selectie, niets afgesneden, exact papierformaat", async ({ page
     expect((t.match(/\/Type\s*\/Page\b/g) || []).length).toBe(sheets);
     const [, w, h] = t.match(/\/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)/); expect(Math.abs(w - 841.9)).toBeLessThan(1.5); expect(Math.abs(h - 1190.6)).toBeLessThan(1.5);
   }
+});
+test("Beeld draaien vanuit het beheer: live, leesbaar en aanraakbaar", async ({ page, browser }) => {
+  await page.setViewportSize({ width: 1536, height: 864 }); await page.goto("drinks/?kiosk=1");
+  await expect(page.locator(".stage h2")).toHaveText("House Specials");
+  const org = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage(); await admin(org);
+  await org.getByRole("button", { name: "Instellingen", exact: true }).click();
+  for (const [knop, w, h] of [["Rechtsom", 864, 1536], ["Linksom", 864, 1536], ["Omgekeerd", 1536, 864]]) {
+    await org.getByRole("button", { name: knop, exact: true }).click();
+    const frame = page.frameLocator("iframe.turned"); await expect(frame.locator(".card").first()).toBeVisible();
+    await expect.poll(() => page.locator("iframe.turned").boundingBox()).toEqual({ x: 0, y: 0, width: 1536, height: 864 });
+    const inner = page.frames().find((f) => f.url().includes("ingebed"));
+    await expect.poll(() => inner.evaluate(() => [innerWidth, innerHeight])).toEqual([w, h]);
+    const at = await inner.evaluate(() => { const r = document.querySelector(".card h3").getBoundingClientRect(); return [r.x + 20, r.y + 20]; });
+    const [x, y] = { Rechtsom: [1536 - at[1], at[0]], Linksom: [at[1], 864 - at[0]], Omgekeerd: [1536 - at[0], 864 - at[1]] }[knop];
+    await page.mouse.click(x, y); await expect(frame.locator("dialog.sheet")).toBeVisible();
+    await frame.getByRole("button", { name: "Sluit recept" }).click(); await expect(frame.locator("dialog.sheet")).toBeHidden();
+  }
+  await org.getByRole("button", { name: "Niet", exact: true }).click();
+  await expect(page.locator("iframe.turned")).toHaveCount(0); await expect(page.locator(".stage h2")).toBeVisible();
 });
